@@ -1,8 +1,8 @@
-# Next Dynamic Importer
-<img src="images/icon.png" alt="Next Dynamic Importer Icon" width="200" height="200">
+# Auto Dynamic Importer
+<img src="images/icon.png" alt="Auto Dynamic Importer Icon" width="200" height="200">
 
 
-**Next Dynamic Importer** is a Visual Studio Code extension that helps you quickly refactor your standard React component imports into Next.js dynamic imports. This is particularly useful for optimizing your Next.js application by lazy-loading components, which can improve initial page load times.
+**Auto Dynamic Importer** is a Visual Studio Code extension that helps you quickly refactor your standard React component imports into Next.js dynamic imports. This is particularly useful for optimizing your Next.js application by lazy-loading components, which can improve initial page load times.
 
 -----
 
@@ -88,7 +88,7 @@ This keybinding is linked to the `Next: Import as Dynamic Component` command.
 
 1. Open **Visual Studio Code**.
 2. Go to the **Extensions** view (`Ctrl+Shift+X` or `Cmd+Shift+X`).
-3. Search for `Next Dynamic Importer`.
+3. Search for `Auto Dynamic Importer`.
 4. Click **Install**.
 
 ---
