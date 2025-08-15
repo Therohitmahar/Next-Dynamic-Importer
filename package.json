@@ -1,0 +1,60 @@
+{
+  "name": "next-dynamic-importer",
+  "displayName": "Next Dynamic Importer",
+  "description": "Quickly refactor React imports to Next.js dynamic imports.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "next-dynamic-importer.convertToDynamicImport",
+        "title": "Next: Import as Dynamic Component"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "next-dynamic-importer.convertToDynamicImport",
+        "key": "alt+i",
+        "mac": "cmd+i",
+        "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly"
+      }
+    ],
+    "codeActions": [
+      {
+        "kind": "refactor.rewrite.dynamic-import",
+        "title": "Convert to Next.js dynamic import",
+        "languages": [
+          "javascript",
+          "typescript",
+          "javascriptreact",
+          "typescriptreact"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.32.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
