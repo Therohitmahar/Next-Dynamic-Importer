@@ -1,9 +1,14 @@
 {
-  "name": "next-dynamic-importer",
-  "displayName": "Next Dynamic Importer",
+  "name": "auto-dynamic-importer",
+  "displayName": "Auto Dynamic Importer",
   "icon": "images/icon.png",
+  "publisher": "therohitmahar",
   "description": "Quickly refactor React imports to Next.js dynamic imports.",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Therohitmahar/Next-Dynamic-Importer.git"
+  },
   "engines": {
     "vscode": "^1.103.0"
   },
