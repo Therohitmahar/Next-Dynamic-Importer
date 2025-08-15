@@ -1,33 +1,37 @@
 {
   "name": "next-dynamic-importer",
   "displayName": "Next Dynamic Importer",
+  "icon": "images/icon.png",
   "description": "Quickly refactor React imports to Next.js dynamic imports.",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.103.0"
   },
-  "categories": [
-    "Other"
-  ],
+  "main": "./extension.js",
   "activationEvents": [
     "onLanguage:javascript",
     "onLanguage:typescript",
     "onLanguage:javascriptreact",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onCommand:extension.addDynamicImport",
+    "onCommand:editor.action.autoImport"
   ],
-  "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "next-dynamic-importer.convertToDynamicImport",
         "title": "Next: Import as Dynamic Component"
+      },
+      {
+        "command": "next-dynamic-importer.convertToDynamicImportSSRFalse",
+        "title": "Next: Import as Dynamic Component (SSR false)"
       }
     ],
     "keybindings": [
       {
         "command": "next-dynamic-importer.convertToDynamicImport",
         "key": "alt+i",
-        "mac": "cmd+i",
+        "mac": "ctrl+i",
         "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly"
       }
     ],

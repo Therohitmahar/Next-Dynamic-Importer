@@ -1,65 +1,106 @@
-# next-dynamic-importer README
+# Next Dynamic Importer
+<img src="images/icon.png" alt="Next Dynamic Importer Icon" width="200" height="200">
 
-This is the README for your extension "next-dynamic-importer". After writing up a brief description, we recommend including the following sections.
+
+**Next Dynamic Importer** is a Visual Studio Code extension that helps you quickly refactor your standard React component imports into Next.js dynamic imports. This is particularly useful for optimizing your Next.js application by lazy-loading components, which can improve initial page load times.
+
+-----
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+  * **One-Click Conversion:** Convert single or multiple standard React `import` statements into Next.js `dynamic` imports instantly.
+  * **SSR Control:** Choose to import components with Server-Side Rendering (SSR) enabled or disabled (`{ ssr: false }`).
+  * **Command Palette Integration:** Access conversion commands directly from the VS Code command palette.
+  * **Convenient Keybinding:** Use a simple keyboard shortcut (`Alt+I` on Windows/Linux, `Ctrl+I` on macOS) to trigger the conversion.
+  * **Automatic Auto-Import Refactoring:** The extension can automatically convert a standard import to a dynamic one right after it's added by VS Code's auto-import feature.
+  * **Multi-Selection Support:** Refactor multiple import statements across different parts of your file at once.
 
-For example if there is an image subfolder under your extension project workspace:
+-----
 
-\!\[feature X\]\(images/feature-x.png\)
+## How It Works
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+The extension parses the selected lines in your active editor. For each line that contains a valid JavaScript/TypeScript import statement for a component, it replaces it with the corresponding `dynamic` import syntax. It also automatically adds the required `import dynamic from 'next/dynamic';` at the top of the file if it's not already present.
 
-## Requirements
+**Before:**
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+```javascript
+import MyComponent from '../components/MyComponent';
+import AnotherComponent from '@/components/AnotherComponent';
+````
 
-## Extension Settings
+**After (default SSR enabled):**
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+```javascript
+import dynamic from 'next/dynamic';
+const MyComponent = dynamic(() => import('../components/MyComponent'));
+const AnotherComponent = dynamic(() => import('@/components/AnotherComponent'));
+```
 
-For example:
+**After (SSR disabled):**
 
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+```javascript
+import dynamic from 'next/dynamic';
+const MyComponent = dynamic(() => import('../components/MyComponent'), { ssr: false });
+const AnotherComponent = dynamic(() => import('@/components/AnotherComponent'), { ssr: false });
+```
 
 ---
 
-## Working with Markdown
+## Quick Reference
 
-You can author your README using Visual Studio Code.  Here are some useful editor keyboard shortcuts:
+| Command Name                                | Command ID                                             | Output Example                                                                 |
+| ------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **Import as Dynamic Component**             | `next-dynamic-importer.convertToDynamicImport`         | `const MyComponent = dynamic(() => import('../MyComponent'));`                 |
+| **Import as Dynamic Component (SSR false)** | `next-dynamic-importer.convertToDynamicImportSSRFalse` | `const MyComponent = dynamic(() => import('../MyComponent'), { ssr: false });` |
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux)
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux)
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets
+---
 
-## For more information
+## Commands
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+You can access the following commands via the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`):
 
-**Enjoy!**
+* `Next: Import as Dynamic Component`: Converts the selected import statement(s) to a dynamic import.
+* `Next: Import as Dynamic Component (SSR false)`: Converts the selected import(s) to a dynamic import with SSR disabled.
+
+---
+
+## Keybindings
+
+* **Windows/Linux:** `Alt + I`
+* **macOS:** `Ctrl + I`
+
+This keybinding is linked to the `Next: Import as Dynamic Component` command.
+
+---
+
+## Usage
+
+1. **Select:** Highlight one or more `import` statements you want to convert.
+2. **Activate:**
+
+   * Press the keybinding (`Alt+I` / `Ctrl+I`).
+   * **OR** open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and run one of the "Next: Import..." commands.
+   * **OR** simply let VS Code's auto-import add a new component import, and the extension will convert it automatically.
+
+---
+
+## Installation
+
+1. Open **Visual Studio Code**.
+2. Go to the **Extensions** view (`Ctrl+Shift+X` or `Cmd+Shift+X`).
+3. Search for `Next Dynamic Importer`.
+4. Click **Install**.
+
+---
+
+## Contributing
+
+Found a bug or have a feature request? Please open an issue on the GitHub repository.
+
+---
+
+## 📄 License
+
+[MIT License](LICENSE)
+
+
