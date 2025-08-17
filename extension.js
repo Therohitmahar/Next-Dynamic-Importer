@@ -11,6 +11,12 @@ function isCommented(lineText) {
   );
 }
 
+function shouldSkipImport(componentName, importPath) {
+  // Skip React and ReactDOM imports (extendable later)
+  const skipModules = ["react", "react-dom"];
+  return skipModules.includes(importPath) || componentName === "React";
+}
+
 function convertSelectionToDynamic(
   document,
   selection,
@@ -34,6 +40,12 @@ function convertSelectionToDynamic(
     if (match) {
       const componentName = match[1];
       const importPath = match[2];
+
+      // ✅ Skip React / ReactDOM
+      if (shouldSkipImport(componentName, importPath)) {
+        continue;
+      }
+
       const optionsPart = ssrFalse ? ", { ssr: false }" : "";
       const dynamicImportString = `const ${componentName} = dynamic(() => import('${importPath}')${optionsPart})`;
 
