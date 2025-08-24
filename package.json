@@ -4,7 +4,7 @@
   "icon": "images/icon.png",
   "publisher": "therohitmahar",
   "description": "Quickly refactor React imports to Next.js dynamic imports.",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/Therohitmahar/Next-Dynamic-Importer.git"
