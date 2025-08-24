@@ -30,6 +30,10 @@
       {
         "command": "next-dynamic-importer.convertToDynamicImportSSRFalse",
         "title": "Next: Import as Dynamic Component (SSR false)"
+      },
+      {
+        "command": "my-import-formatter.spyOnPaste",
+        "title": "Spy on Paste"
       }
     ],
     "keybindings": [
@@ -38,6 +42,12 @@
         "key": "alt+i",
         "mac": "ctrl+i",
         "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly"
+      },
+      {
+        "key": "ctrl+v",
+        "command": "my-import-formatter.spyOnPaste",
+        "when": "editorTextFocus && !editorReadonly",
+        "mac": "cmd+v"
       }
     ],
     "codeActions": [
